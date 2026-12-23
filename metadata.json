@@ -1,0 +1,6 @@
+{
+  "name": "Rootwork",
+  "description": "A conceptual understanding studio that diagnoses root misconceptions, replaces passive formulas with interactive STEM simulations, and provides frustration-aware Socratic coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
