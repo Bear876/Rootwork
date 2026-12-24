@@ -288,7 +288,7 @@ export function exportEvidenceMarkdown(evidence: EvidenceRecord[]): string {
         `Far-transfer clarity: ${item.postClarity}% (${item.growthDelta !== undefined && item.growthDelta >= 0 ? `+${item.growthDelta}` : item.growthDelta ?? 0} pt shift · ${item.transferred ?? 'completed'})`
       );
     }
-    lines.push(`Root concept flagged: ${item.flaggedNodeTitle} — ${item.misconceptionLabel}`);
+    lines.push(`Root concept flagged: ${item.flaggedNodeTitle}: ${item.misconceptionLabel}`);
     if (item.buzzwords.length > 0) {
       lines.push(`Buzzwords unpacked: ${item.buzzwords.join(', ')}`);
     }
@@ -319,7 +319,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
     examTrapSummary:
       'Students memorize "higher rates = lower inflation" for AP Econ exams without tracing how borrowing costs ripple into household demand, wages, and pricing power.',
     teachBackPrompt:
-      'Imagine explaining to a curious friend why raising interest rates makes everyday groceries and rent stop rising as fast—without just saying "it slows the economy."',
+      'Imagine explaining to a curious friend why raising interest rates makes everyday groceries and rent stop rising as fast, without just saying "it slows the economy."',
     builtinLab: 'none',
     sampleFlawedTeachBack: {
       confidence: 85,
@@ -419,7 +419,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
           label: 'Overall price level instantly next week',
           whenDriverIncreases: 'same',
           whenDriverDecreases: 'same',
-          whyIncrease: 'Monetary policy works with long lags (months to quarters)—existing sticker prices rarely drop overnight.',
+          whyIncrease: 'Monetary policy works with long lags (months to quarters), so existing sticker prices rarely drop overnight.',
           whyDecrease: 'Lower rates take months to ripple through credit, hiring, and retail pricing.',
         },
       ],
@@ -428,7 +428,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
       contextLabel: 'Novel Scenario · Housing & Tuition',
       prompt:
         'Suppose a central bank cuts interest rates sharply after inflation stabilizes at 2%, expecting home prices to stay flat because "there are plenty of houses." Explain why home prices often surge anyway.',
-      hint: 'Ask what changes about the monthly payment a buyer can afford—even if the sticker price looks the same.',
+      hint: 'Ask what changes about the monthly payment a buyer can afford, even if the sticker price looks the same.',
       whatStrongAnswerCovers:
         'Lower mortgage rates shrink monthly financing costs and lower the return on saving, boosting buyer purchasing power and bidding up home demand.',
     },
@@ -487,7 +487,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
         shortTitle: 'Braking Force',
         level: 1,
         prereqs: ['n1', 'n2'],
-        summary: 'Slowing down means net force points opposite to velocity—not zero.',
+        summary: 'Slowing down means net force points opposite to velocity, not zero.',
         formulaOrRule: 'v > 0 and a < 0 ⇒ slowing',
         commonMisconception: 'Believing net force must always point the same direction the object moves.',
         buzzwordsToWatch: ['deceleration', 'resistance'],
@@ -534,7 +534,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
           whenDriverIncreases: 'same',
           whenDriverDecreases: 'same',
           whyIncrease: 'Pushing harder changes net force, not the amount of matter in the cart.',
-          whyDecrease: 'Less push does not alter mass—it alters acceleration.',
+          whyDecrease: 'Less push does not alter mass; it alters acceleration.',
         },
       ],
     },
@@ -663,7 +663,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
     transferChallenge: {
       contextLabel: 'Novel Scenario · Fetal Hemoglobin',
       prompt:
-        'Fetal hemoglobin has a LEFT-shifted oxygen curve compared to adult maternal hemoglobin. Why is that shift essential across the placenta—even though a left shift hurts adult sprinting muscles?',
+        'Fetal hemoglobin has a LEFT-shifted oxygen curve compared to adult maternal hemoglobin. Why is that shift essential across the placenta, even though a left shift hurts adult sprinting muscles?',
       hint: 'In the placenta, the fetus must pull oxygen AWAY from the mother’s blood.',
       whatStrongAnswerCovers:
         'At the same placental pO₂, fetal hemoglobin’s higher affinity (left shift) lets it pull oxygen off maternal hemoglobin toward the fetus.',
@@ -777,7 +777,7 @@ export const PRESET_SESSIONS: DiagnosticSession[] = [
     transferChallenge: {
       contextLabel: 'Novel Scenario · Battery Charge Graph',
       prompt:
-        'Your phone battery graph shows charge level at 12% and rising steeply. Later at 95%, it climbs very slowly. Compare the value of the function and its derivative at both moments—and explain what happens if the graph hits a sharp V-shaped kink when unplugged.',
+        'Your phone battery graph shows charge level at 12% and rising steeply. Later at 95%, it climbs very slowly. Compare the value of the function and its derivative at both moments, and explain what happens if the graph hits a sharp V-shaped kink when unplugged.',
       hint: 'Separate "how full the battery is" from "how fast it is filling."',
       whatStrongAnswerCovers:
         'At 12%, value is low yet derivative (charging speed) is high; at 95%, value is high yet derivative is low. A sharp kink means left and right rates disagree so the derivative does not exist there.',

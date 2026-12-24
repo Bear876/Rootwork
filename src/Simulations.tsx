@@ -164,16 +164,29 @@ export function DynamicGraph({
                   node.id === activeNode.id ||
                   (upstreamIds.has(node.id) && upstreamIds.has(preId));
                 return (
-                  <line
-                    key={`${preId}->${node.id}`}
-                    x1={src.x + 76}
-                    y1={src.y}
-                    x2={node.x - 80}
-                    y2={node.y}
-                    stroke={isPathActive ? '#1D4ED8' : '#CBD5E1'}
-                    strokeWidth={isPathActive ? 2.4 : 1.5}
-                    markerEnd={isPathActive ? 'url(#dg-arrow-active)' : 'url(#dg-arrow)'}
-                  />
+                  <g key={`${preId}->${node.id}`}>
+                    <line
+                      x1={src.x + 76}
+                      y1={src.y}
+                      x2={node.x - 80}
+                      y2={node.y}
+                      stroke={isPathActive ? '#93C5FD' : '#CBD5E1'}
+                      strokeWidth={isPathActive ? 2.4 : 1.5}
+                      markerEnd={isPathActive ? 'url(#dg-arrow-active)' : 'url(#dg-arrow)'}
+                    />
+                    {isPathActive && (
+                      <line
+                        x1={src.x + 76}
+                        y1={src.y}
+                        x2={node.x - 80}
+                        y2={node.y}
+                        stroke="#1D4ED8"
+                        strokeWidth={2.4}
+                        strokeLinecap="round"
+                        className="rw-edge-flow pointer-events-none"
+                      />
+                    )}
+                  </g>
                 );
               })
             )}
@@ -222,9 +235,22 @@ export function DynamicGraph({
                       setSelectedId(node.id);
                     }
                   }}
-                  aria-label={`${node.title} — ${subText}`}
-                  className="cursor-pointer focus:outline-none"
+                  aria-label={`${node.title}: ${subText}`}
+                  className="rw-node-group cursor-pointer focus:outline-none"
                 >
+                  {(isSelected || isFlagged) && (
+                    <rect
+                      x="-5"
+                      y="-5"
+                      width="162"
+                      height="76"
+                      rx="14"
+                      fill="none"
+                      stroke={isFlagged ? '#EF4444' : '#3B82F6'}
+                      strokeWidth={1.6}
+                      className="rw-node-ring pointer-events-none"
+                    />
+                  )}
                   <rect
                     width="152"
                     height="66"
@@ -260,7 +286,10 @@ export function DynamicGraph({
       </div>
 
       {/* Selected Node Detail Card */}
-      <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-6 lg:p-8 grid lg:grid-cols-12 gap-8 items-start">
+      <div
+        key={activeNode.id}
+        className="rw-enter-up bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-6 lg:p-8 grid lg:grid-cols-12 gap-8 items-start"
+      >
         <div className="lg:col-span-7 space-y-3">
           <p className="text-xs font-medium text-[#64748B]">
             Level {activeNode.level + 1}
@@ -271,7 +300,7 @@ export function DynamicGraph({
               <span>Selected concept node</span>
             )}
           </p>
-          <h3 className="font-display text-2xl font-semibold text-[#0F172A]">
+          <h3 className="font-display text-2xl font-normal text-[#0F172A]">
             {activeNode.title}
           </h3>
           <p className="text-sm leading-relaxed text-[#334155]">{activeNode.summary}</p>
@@ -301,10 +330,10 @@ export function DynamicGraph({
             <button
               type="button"
               onClick={onContinueToLab}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap"
+              className="rw-btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg whitespace-nowrap"
             >
               Test in Causal Lab
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </button>
             <button
               type="button"
@@ -359,7 +388,7 @@ export function CustomCausalLab({ spec, onContinue, continueLabel = 'Prove Trans
       <div className="px-6 py-5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-[#64748B]">Predict · Observe · Explain</p>
-          <h3 className="mt-1 font-display text-2xl font-semibold text-[#0F172A]">
+          <h3 className="mt-1 font-display text-2xl font-normal text-[#0F172A]">
             {spec.title}
           </h3>
           <p className="mt-1 text-xs text-[#475569]">{spec.baselineSummary}</p>
@@ -425,11 +454,11 @@ export function CustomCausalLab({ spec, onContinue, continueLabel = 'Prove Trans
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-[#0F172A]">{outcome.label}</p>
                   {revealed && (
-                    <div className="mt-2 flex items-start gap-2 text-xs leading-relaxed">
+                    <div className="rw-enter-up mt-2 flex items-start gap-2 text-xs leading-relaxed">
                       {matched ? (
-                        <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="rw-pop w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                       ) : (
-                        <XCircle className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
+                        <XCircle className="rw-pop w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
                       )}
                       <div>
                         <span
@@ -459,14 +488,14 @@ export function CustomCausalLab({ spec, onContinue, continueLabel = 'Prove Trans
                         onClick={() =>
                           setPredictions((prev) => ({ ...prev, [outcome.id]: opt.value }))
                         }
-                        className={`inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+                        className={`inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg border whitespace-nowrap ${
                           isActual
-                            ? 'bg-[#ECFDF5] border-[#059669] text-[#065F46]'
+                            ? 'rw-pop bg-[#ECFDF5] border-[#059669] text-[#065F46]'
                             : isPicked && revealed && !matched
                               ? 'bg-[#FEF2F2] border-[#B91C1C] text-[#991B1B]'
                               : isPicked
-                                ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white'
-                                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC]'
+                                ? 'rw-pop bg-[#1D4ED8] border-[#1D4ED8] text-white shadow-xs'
+                                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -484,21 +513,31 @@ export function CustomCausalLab({ spec, onContinue, continueLabel = 'Prove Trans
       {/* Footer action bar */}
       <div className="px-6 py-5 bg-[#F8FAFC] border-t border-[#E2E8F0] space-y-4">
         {!revealed ? (
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-[#64748B] tabular-nums">
-              {Object.keys(predictions).length} of {spec.outcomes.length} predictions locked in
-            </p>
-            <button
-              type="button"
-              disabled={!allPredicted}
-              onClick={() => setRevealed(true)}
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:bg-[#93C5FD] rounded-lg transition-colors whitespace-nowrap"
-            >
-              Check Predictions & Reveal
-            </button>
+          <div className="space-y-3">
+            <div className="h-1.5 w-full bg-[#E2E8F0] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#1D4ED8] origin-left transition-transform duration-300 ease-out"
+                style={{
+                  transform: `scaleX(${spec.outcomes.length ? Object.keys(predictions).length / spec.outcomes.length : 0})`,
+                }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs text-[#64748B] tabular-nums">
+                {Object.keys(predictions).length} of {spec.outcomes.length} predictions locked in
+              </p>
+              <button
+                type="button"
+                disabled={!allPredicted}
+                onClick={() => setRevealed(true)}
+                className="rw-btn-primary px-5 py-2.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:bg-[#93C5FD] rounded-lg whitespace-nowrap"
+              >
+                Check Predictions & Reveal
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="rw-enter-scale space-y-4">
             <div className="p-4 bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg">
               <p className="text-xs font-semibold text-[#0F172A] tabular-nums">
                 Matched {correctCount} of {spec.outcomes.length} predictions · Full causal chain
@@ -515,7 +554,7 @@ export function CustomCausalLab({ spec, onContinue, continueLabel = 'Prove Trans
                   setPredictions({});
                   setRevealed(false);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#334155] bg-[#FFFFFF] border border-[#CBD5E1] hover:bg-[#F1F5F9] rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#334155] bg-[#FFFFFF] border border-[#CBD5E1] hover:bg-[#F1F5F9] rounded-lg"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Try opposite direction
@@ -525,7 +564,7 @@ export function CustomCausalLab({ spec, onContinue, continueLabel = 'Prove Trans
                 <button
                   type="button"
                   onClick={onContinue}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap"
+                  className="rw-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg whitespace-nowrap"
                 >
                   {continueLabel}
                   <ArrowRight className="w-4 h-4" />
@@ -599,7 +638,7 @@ const CALCULUS_STAGES = [
     dx: 0.08,
     curve: 'cubic' as CurveId,
     insight:
-      'Right next to the curve, Δx is almost zero and the secant becomes indistinguishable from the dark tangent line—this is the derivative f′(x).',
+      'Right next to the curve, Δx is almost zero and the secant becomes indistinguishable from the dark tangent line. This is the derivative f′(x).',
   },
   {
     title: '4. Turning Point',
@@ -607,7 +646,7 @@ const CALCULUS_STAGES = [
     dx: 0.12,
     curve: 'cubic' as CurveId,
     insight:
-      'Where the curve bottoms out at x ≈ 1.10, slope crosses zero from negative to positive. Notice f(x) itself is NOT zero here—only its slope is!',
+      'Where the curve bottoms out at x ≈ 1.10, slope crosses zero from negative to positive. Notice f(x) itself is NOT zero here, only its slope is!',
   },
 ];
 
@@ -851,6 +890,16 @@ export function CalculusSim({ initialStage = 0 }: CalculusSimProps) {
               strokeLinecap="round"
             />
 
+            {/* Breathing focus halo on anchor point */}
+            <circle
+              cx={px1}
+              cy={py1}
+              r="11"
+              fill="none"
+              stroke="#1D4ED8"
+              strokeWidth="1.5"
+              className="rw-node-ring pointer-events-none"
+            />
             {/* Anchor points */}
             <circle cx={px1} cy={py1} r="6" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2" />
             <circle cx={px2} cy={py2} r="5.5" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
@@ -1038,7 +1087,7 @@ const MECHANICS_STAGES = [
     mass: 4,
     initialV: 4.5,
     insight:
-      'Applied push matches friction exactly (F_net = 0 N). Notice the cart keeps gliding at steady speed—motion does NOT need an unbalanced forward force!',
+      'Applied push matches friction exactly (F_net = 0 N). Notice the cart keeps gliding at steady speed. Motion does NOT need an unbalanced forward force!',
   },
   {
     title: '2. Accelerating',
@@ -1308,10 +1357,10 @@ export function MechanicsSim({ initialStage = 0 }: MechanicsSimProps) {
                 className="fill-[#475569] text-[11px]"
               >
                 {netLen < 1
-                  ? 'Net force is balanced (0 N) — velocity stays constant'
+                  ? 'Net force is balanced (0 N): velocity stays constant'
                   : netForce > 0
-                    ? `Net force points right (+${netForce} N) — accelerating rightward`
-                    : `Net force points left (${netForce} N) — accelerating leftward`}
+                    ? `Net force points right (+${netForce} N): accelerating rightward`
+                    : `Net force points left (${netForce} N): accelerating leftward`}
               </text>
             </g>
           </svg>
@@ -1477,7 +1526,7 @@ const BOHR_STAGES = [
     pCO2: 40,
     musclePO2: 40,
     insight:
-      'At normal resting blood pH (7.4), lungs saturate hemoglobin to ~97%, while resting tissue (pO₂ ≈ 40 mmHg) drops it to ~75%—delivering 22% of capacity.',
+      'At normal resting blood pH (7.4), lungs saturate hemoglobin to ~97%, while resting tissue (pO₂ ≈ 40 mmHg) drops it to ~75%, delivering 22% of capacity.',
   },
   {
     title: '2. High Activity / Sprint',
@@ -1501,7 +1550,7 @@ const BOHR_STAGES = [
     pCO2: 25,
     musclePO2: 35,
     insight:
-      'When blood becomes alkaline (high pH), hemoglobin clings tightly to oxygen (left shift). Higher affinity sounds good—yet net oxygen delivery to tissues FALLS.',
+      'When blood becomes alkaline (high pH), hemoglobin clings tightly to oxygen (left shift). Higher affinity sounds good, yet net oxygen delivery to tissues FALLS.',
   },
 ];
 
@@ -1704,6 +1753,17 @@ export function BohrEffectSim({ initialStage = 0 }: BohrEffectSimProps) {
               stroke={liveP50 > refP50 + 2 ? '#DC2626' : liveP50 < refP50 - 2 ? '#0284C7' : '#059669'}
               strokeWidth={3}
               strokeLinecap="round"
+              style={{ transition: 'stroke 240ms ease' }}
+            />
+            {/* Animated oxygen flow trace */}
+            <path
+              d={livePath}
+              fill="none"
+              stroke="#FFFFFF"
+              strokeOpacity="0.65"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              className="rw-particle-flow pointer-events-none"
             />
 
             {/* P50 horizontal guide */}
@@ -1738,6 +1798,15 @@ export function BohrEffectSim({ initialStage = 0 }: BohrEffectSimProps) {
             <circle
               cx={sx(musclePO2)}
               cy={sy(muscleSat)}
+              r={11}
+              fill="none"
+              stroke="#DC2626"
+              strokeWidth={1.5}
+              className="rw-node-ring pointer-events-none"
+            />
+            <circle
+              cx={sx(musclePO2)}
+              cy={sy(muscleSat)}
               r={6}
               fill="#DC2626"
               stroke="#FFFFFF"
@@ -1752,6 +1821,15 @@ export function BohrEffectSim({ initialStage = 0 }: BohrEffectSimProps) {
             </text>
 
             {/* Lung loading marker */}
+            <circle
+              cx={sx(lungPO2)}
+              cy={sy(lungSat)}
+              r={10.5}
+              fill="none"
+              stroke="#0284C7"
+              strokeWidth={1.4}
+              className="rw-node-ring pointer-events-none"
+            />
             <circle
               cx={sx(lungPO2)}
               cy={sy(lungSat)}
